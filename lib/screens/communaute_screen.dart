@@ -12,22 +12,29 @@ class CommunauteScreen extends StatefulWidget {
 class _CommunauteScreenState extends State<CommunauteScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Communauté",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        drawer: const MainDrawer(),
+        appBar: CustomAppBar(
+          title: "Communauté",
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: "Publications"),
+              Tab(text: "Évènements"),
+              Tab(text: "Stages"),
+            ],
+          ),
+        ),
 
-      body: const Center(child: Text("Communauté")),
+        body: const TabBarView(
+          children: [
+            Center(child: Text("Publications")),
+            Center(child: Text("Évènements")),
+            Center(child: Text("Stages")),
+          ],
+        ),
+      ),
     );
   }
 }

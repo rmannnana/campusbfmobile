@@ -6,27 +6,19 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  final VoidCallback? onFirstIconPressed;
-  final VoidCallback? onSecondIconPressed;
-  final VoidCallback? onThirdIconPressed;
+  final PreferredSizeWidget? bottom;
 
-  const CustomAppBar({
-    super.key,
-    required this.title,
-    this.onFirstIconPressed,
-    this.onSecondIconPressed,
-    this.onThirdIconPressed,
-  });
+  const CustomAppBar({super.key, required this.title, this.bottom});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize =>
+      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title, style: TextStyle(fontSize: 24)),
+      title: Text(title),
 
-      // Bouton menu (ouvre le Drawer)
       leading: Builder(
         builder: (context) {
           return IconButton(
@@ -68,6 +60,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           },
         ),
       ],
+      bottom: bottom,
     );
   }
 }

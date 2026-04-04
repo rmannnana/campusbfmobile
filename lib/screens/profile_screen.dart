@@ -14,18 +14,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Mon profil",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+      appBar: CustomAppBar(title: "Mon profil"),
 
       body: const Center(child: Text("Mon profil")),
     );

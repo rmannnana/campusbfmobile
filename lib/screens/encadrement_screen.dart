@@ -12,22 +12,29 @@ class EncadrementScreen extends StatefulWidget {
 class _EncadrementScreenState extends State<EncadrementScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Encadrement",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        drawer: const MainDrawer(),
+        appBar: CustomAppBar(
+          title: "Encadrement",
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: "Enseignants"),
+              Tab(text: "Répétiteurs"),
+              Tab(text: "Mentors"),
+            ],
+          ),
+        ),
 
-      body: const Center(child: Text("Encadrement")),
+        body: const TabBarView(
+          children: [
+            Center(child: Text("Enseignants")),
+            Center(child: Text("Répétiteurs")),
+            Center(child: Text("Mentors")),
+          ],
+        ),
+      ),
     );
   }
 }

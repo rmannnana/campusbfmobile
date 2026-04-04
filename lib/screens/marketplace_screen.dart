@@ -12,22 +12,27 @@ class MarketplaceScreen extends StatefulWidget {
 class _MarketplaceScreenState extends State<MarketplaceScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Marketplace",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        drawer: const MainDrawer(),
+        appBar: CustomAppBar(
+          title: "Marketplace",
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: "Documents"),
+              Tab(text: "Divers"),
+            ],
+          ),
+        ),
 
-      body: const Center(child: Text("Marketplace")),
+        body: const TabBarView(
+          children: [
+            Center(child: Text("Documents")),
+            Center(child: Text("Divers")),
+          ],
+        ),
+      ),
     );
   }
 }

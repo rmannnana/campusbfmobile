@@ -14,18 +14,7 @@ class _MotorideScreenState extends State<MotorideScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "MotoRide",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+      appBar: CustomAppBar(title: "MotoRide"),
 
       body: const Center(child: Text("MotoRide")),
     );

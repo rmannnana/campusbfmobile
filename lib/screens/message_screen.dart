@@ -14,18 +14,7 @@ class _MessageScreenState extends State<MessageScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Messages",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+      appBar: CustomAppBar(title: "Messages"),
 
       body: const Center(child: Text("Messages")),
     );

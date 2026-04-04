@@ -14,18 +14,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: const MainDrawer(),
-      appBar: CustomAppBar(
-        title: "Accueil",
-        onFirstIconPressed: () {
-          print("Notif");
-        },
-        onSecondIconPressed: () {
-          print("Search");
-        },
-        onThirdIconPressed: () {
-          print("More");
-        },
-      ),
+      appBar: CustomAppBar(title: "Accueil"),
 
       body: const Center(child: Text("Accueil")),
     );

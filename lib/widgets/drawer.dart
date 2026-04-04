@@ -3,6 +3,7 @@ import 'package:campusbfmobile/screens/encadrement_screen.dart';
 import 'package:campusbfmobile/screens/home_screen.dart';
 import 'package:campusbfmobile/screens/marketplace_screen.dart';
 import 'package:campusbfmobile/screens/motoride_screen.dart';
+import 'package:campusbfmobile/screens/orientation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -57,7 +58,7 @@ class _MainDrawerState extends State<MainDrawer> {
 
           // Communauté
           ListTile(
-            leading: FaIcon(FontAwesomeIcons.message),
+            leading: FaIcon(FontAwesomeIcons.peopleGroup),
             title: Text("Communauté", style: TextStyle(fontSize: 18)),
             onTap: () {
               Navigator.push(
@@ -87,6 +88,21 @@ class _MainDrawerState extends State<MainDrawer> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => MotorideScreen()),
+              );
+            },
+          ),
+
+          // Orientation
+          ListTile(
+            leading: FaIcon(FontAwesomeIcons.compass),
+            title: Text(
+              "Orientation intelligente",
+              style: TextStyle(fontSize: 18),
+            ),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => OrientationScreen()),
               );
             },
           ),
